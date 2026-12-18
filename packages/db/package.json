@@ -10,7 +10,8 @@
     "migrate": "tsx src/cli.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --exclude \"**/*.integration.test.ts\" --exclude \"**/node_modules/**\"",
+    "test:integration": "vitest run integration"
   },
   "dependencies": {
     "@rentalos-website/env": "workspace:*",
@@ -21,6 +22,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
     "@rentalos-website/config": "workspace:*",
+    "@rentalos-website/testing": "workspace:*",
     "@types/node": "26.6.12",
     "@types/pg": "8.23.1",
     "eslint": "10.17.0",
