@@ -7,3 +7,8 @@ coverage
 .env.local
 *.log
 .DS_Store
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars

@@ -1,0 +1,12 @@
+# Copy to staging.tfvars (git-ignored) and fill in. Nothing here is applied by CI.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+environment     = "staging"
+site_url        = "https://staging.example.invalid"
+postgres_sku    = "B_Standard_B1ms"
+images = {
+  site   = "acrrentalioswebstaging.azurecr.io/site:latest"
+  api    = "acrrentalioswebstaging.azurecr.io/api:latest"
+  worker = "acrrentalioswebstaging.azurecr.io/worker:latest"
+  umami  = "ghcr.io/umami-software/umami:postgresql-v2.20.2"
+}
+# postgres_admin_password: pass with TF_VAR_postgres_admin_password, never in a file.
