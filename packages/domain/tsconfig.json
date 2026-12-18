@@ -1,0 +1,1 @@
+{ "extends": "@rentalos-website/config/tsconfig.base.json", "include": ["src"] }
