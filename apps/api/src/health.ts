@@ -5,6 +5,17 @@ import { ProblemException } from './problem.js';
 export const READINESS_CHECKS = Symbol('READINESS_CHECKS');
 export type ReadinessCheck = () => Promise<void>;
 
+const READY_TIMEOUT_MS = 2000;
+
+/** A hung dependency must fail readiness quickly instead of hanging the probe. */
+function withTimeout(work: Promise<void>, ms: number): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('readiness check timed out')), ms);
+  });
+  return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
+}
+
 @Controller('health')
 export class HealthController {
   constructor(
@@ -19,7 +30,7 @@ export class HealthController {
   @Get('ready')
   async ready(): Promise<{ status: 'ok' }> {
     try {
-      await Promise.all(this.checks.map((check) => check()));
+      await Promise.all(this.checks.map((check) => withTimeout(check(), READY_TIMEOUT_MS)));
     } catch {
       throw new ProblemException(503, 'not_ready', 'A dependency is not ready');
     }

@@ -1,0 +1,8 @@
+{
+  "extends": "@rentalos-website/config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "experimentalDecorators": true
+  },
+  "include": ["src", "build.mjs"]
+}
