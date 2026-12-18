@@ -12,7 +12,8 @@
     "start": "node dist/main.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --exclude \"**/*.integration.test.ts\" --exclude \"**/node_modules/**\"",
+    "test:integration": "vitest run integration"
   },
   "dependencies": {
     "@azure/communication-email": "1.1.0",
@@ -40,9 +41,11 @@
     "@electric-sql/pglite": "0.6.3",
     "@nestjs/testing": "12.6.3",
     "@rentalos-website/config": "workspace:*",
+    "@rentalos-website/testing": "workspace:*",
     "@types/express": "5.0.6",
     "@types/node": "26.6.12",
     "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "tsx": "4.23.16",
