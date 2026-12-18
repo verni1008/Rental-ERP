@@ -1,0 +1,25 @@
+{
+  "name": "rentalos-website",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@rentalos-website/config": "workspace:*",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "turbo": "2.11.17",
+    "typescript": "6.0.3"
+  }
+}

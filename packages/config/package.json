@@ -1,0 +1,16 @@
+{
+  "name": "@rentalos-website/config",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./eslint": "./eslint.config.mjs",
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./prettier": "./prettier.json"
+  },
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "typescript-eslint": "8.76.0"
+  }
+}

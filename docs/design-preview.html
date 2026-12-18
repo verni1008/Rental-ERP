@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentalOS Website - Design Preview</title>
+<style>
+:root{--bg:#fff;--surface:#fff;--border:#D9DEE8;--text:#111827;--muted:#5B6475;--primary:#1F5EFF;--on-primary:#fff;--success:#117A3E;--warning:#9A5B00;--danger:#B42318;--info:#0B6BB5;--ai:#6D28D9;--ai-tint:#F1EAFE;--band:#EEF3FF;--band-strong:#0F1A3D;--on-band:#fff}
+[data-theme=dark]{--bg:#0B1022;--surface:#121A30;--border:#2A3550;--text:#E9ECF1;--muted:#9AA4B8;--primary:#5C8BFF;--on-primary:#0B1022;--success:#4CC27F;--warning:#F0B04A;--danger:#F27D72;--info:#58B2F0;--ai:#B794F6;--ai-tint:#241A3F;--band:#131A2B;--band-strong:#0B1022;--on-band:#E9ECF1}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.w{max-width:1200px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:5}
+header .w{display:flex;align-items:center;gap:24px;height:64px}
+.logo{font-weight:700;font-size:1.25rem;color:var(--primary)}nav{display:flex;gap:20px;flex:1;color:var(--muted);font-size:.95rem}
+button{font:inherit;cursor:pointer}.btn{background:var(--primary);color:var(--on-primary);border:0;border-radius:6px;padding:10px 18px;font-weight:600}
+.btn.o{background:transparent;color:var(--text);border:1px solid var(--border)}
+section{padding:80px 0}.band{background:var(--band)}.strong{background:var(--band-strong);color:var(--on-band)}
+h1{font-size:3.75rem;line-height:1.15;margin:0 0 16px}h2{font-size:1.75rem;margin:0 0 24px}.lead{font-size:1.25rem;color:var(--muted);max-width:60ch}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.frame{border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:0 12px 32px rgba(15,26,61,.15);overflow:hidden}
+.bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border)}.bar i{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.mock{padding:16px;display:grid;gap:10px}.row{display:flex;justify-content:space-between;padding:10px 12px;border:1px solid var(--border);border-radius:6px;font-size:.9rem}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw div{border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:.8rem;background:var(--surface)}.sw b{display:block;height:56px}.sw span{display:block;padding:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--border);border-radius:10px;padding:20px;background:var(--surface)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;border:1px solid;margin-inline-end:6px}
+.ok{color:var(--success)}.pi{color:var(--info)}.dev{color:var(--warning)}.pl{color:var(--muted)}
+.ai{background:var(--ai-tint);border-color:var(--ai);color:var(--ai)}
+.plan{text-align:center}.plan .price{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}.plan.feat{border:2px solid var(--primary)}
+.tog{float:right}input{font:inherit;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);width:100%}
+.code{display:flex;gap:8px}.code input{width:48px;text-align:center;font-size:1.25rem}
+footer{padding:40px 0;color:var(--on-band)}
+@media(max-width:800px){.hero,.cards{grid-template-columns:1fr}h1{font-size:2.5rem}nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo">RentalOS</span><nav><span>Product</span><span>Solutions</span><span>Pricing</span><span>Integrations</span><span>Resources</span><span>Developers</span></nav>
+<button class="btn o" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'':'dark'">Light / Dark</button><button class="btn">Request early access</button></div></header>
+
+<section><div class="w hero"><div><span class="badge ai">✦ AI in every module</span><h1>Run your whole rental business in one place</h1><p class="lead">Reservations, fleet, agreements and money for car rental, leasing and chauffeur businesses.</p><p><button class="btn">Request early access</button> <button class="btn o">Book a demo</button></p></div>
+<div class="frame"><div class="bar"><i></i><i></i><i></i></div><div class="mock"><div class="row"><span>Reservation #1042</span><span class="ok">● Confirmed</span></div><div class="row"><span>Toyota Corolla · AB-123</span><span class="pi">● On rent</span></div><div class="row"><span>Agreement #88</span><span class="dev">● Awaiting signature</span></div></div></div></div></section>
+
+<section class="band"><div class="w"><h2>Colour tokens</h2><div class="sw">
+<div><b style="background:var(--primary)"></b><span>--color-primary</span></div><div><b style="background:var(--success)"></b><span>--color-success</span></div><div><b style="background:var(--warning)"></b><span>--color-warning</span></div><div><b style="background:var(--danger)"></b><span>--color-danger</span></div><div><b style="background:var(--info)"></b><span>--color-info</span></div><div><b style="background:var(--ai)"></b><span>--color-ai</span></div><div><b style="background:var(--band)"></b><span>--color-band</span></div><div><b style="background:var(--band-strong)"></b><span>--color-band-strong</span></div></div></div></section>
+
+<section><div class="w"><h2>Typography</h2><div style="font-size:3.75rem;line-height:1.15;font-weight:700">Display 1</div><div style="font-size:2.25rem;font-weight:700">Heading 1</div><div style="font-size:1.75rem;font-weight:600">Heading 2</div><p class="lead">Lead paragraph at 1.25rem.</p><p>Body text at 1rem with line height 1.6 for comfortable reading.</p><p dir="rtl" style="font-family:'Noto Sans Arabic',sans-serif;line-height:1.7">نظام واحد لإدارة تأجير السيارات والأسطول والعقود</p></div></section>
+
+<section class="band"><div class="w"><h2>Status and plan badges</h2><p><span class="badge ok">Available</span><span class="badge pi">Pilot</span><span class="badge dev">In development</span><span class="badge pl">Planned</span><span class="badge ai">✦ AI</span><span class="badge">Starter</span><span class="badge">Growth</span><span class="badge">Enterprise</span></p>
+<h2 style="margin-top:32px">Module cards</h2><div class="cards"><div class="card"><h3>Reservations</h3><p>Quotes, bookings and availability.</p><span class="badge dev">In development</span><span class="badge">Starter</span></div><div class="card"><h3>Customers</h3><p>Profiles, corporate accounts, blacklist.</p><span class="badge pi">Pilot</span><span class="badge">Starter</span></div><div class="card"><h3>Damage check <span class="badge ai">✦ AI</span></h3><p>Fair damage assessment.</p><span class="badge pl">Planned</span><span class="badge">Growth</span></div></div></div></section>
+
+<section><div class="w"><h2>Pricing cards <span style="font-size:.9rem;color:var(--muted);font-weight:400">(sample layout, no real prices)</span></h2><div class="cards"><div class="card plan"><h3>Starter</h3><div class="price">—</div><button class="btn o">Talk to us</button></div><div class="card plan feat"><h3>Growth</h3><div class="price">—</div><button class="btn">Start trial</button></div><div class="card plan"><h3>Enterprise</h3><div class="price">—</div><button class="btn o">Contact sales</button></div></div></div></section>
+
+<section class="band"><div class="w" style="max-width:520px"><h2>Form and code input</h2><p><label>Work email<br><input placeholder="you@company.com"></label></p><p>Verification code</p><div class="code"><input value="4"><input value="8"><input value="1"><input><input><input></div></div></section>
+
+<section class="strong"><div class="w" style="text-align:center"><h2>Ready to see RentalOS?</h2><p><button class="btn" style="background:#fff;color:#0F1A3D">Book a demo</button></p></div></section>
+</body>
+</html>
