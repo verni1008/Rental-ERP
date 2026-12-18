@@ -12,3 +12,4 @@ export { startTelemetry } from './telemetry.js';
 export * from './contract/index.js';
 export * from './modules/audit/index.js';
 export * from './modules/outbox/index.js';
+export * from './modules/email/index.js';

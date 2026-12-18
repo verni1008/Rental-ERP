@@ -34,7 +34,11 @@ describe('database on Docker Postgres', () => {
 
   it('migrates as website_migrator, twice', async () => {
     const files = loadMigrations(fileURLToPath(new URL('../migrations', import.meta.url)));
-    expect(await migrate(pgDatabase(migrator), files)).toEqual(['0000_audit_log', '0001_outbox']);
+    expect(await migrate(pgDatabase(migrator), files)).toEqual([
+      '0000_audit_log',
+      '0001_outbox',
+      '0002_email',
+    ]);
     expect(await migrate(pgDatabase(migrator), files)).toEqual([]);
   });
 

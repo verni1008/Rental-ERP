@@ -72,6 +72,6 @@ describe('loadMigrations', () => {
     const real = loadMigrations(
       new URL('../migrations', import.meta.url).pathname.replace(/^\/(\w:)/, '$1'),
     );
-    expect(real.map((f) => f.id)).toEqual(['0000_audit_log', '0001_outbox']);
+    expect(real.map((f) => f.id)).toEqual(['0000_audit_log', '0001_outbox', '0002_email']);
   });
 });

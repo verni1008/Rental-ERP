@@ -87,13 +87,11 @@ describe('outbox', () => {
       name: 'crm',
       types: '*',
       handle: async (e: OutboxEvent, tx) => {
-        await tx
-          .insert(outboxEvents)
-          .values({
-            id: `00000000-0000-7000-8000-00000000000${effects.length}`,
-            type: 'side.effect',
-            actor: 'system',
-          });
+        await tx.insert(outboxEvents).values({
+          id: `00000000-0000-7000-8000-00000000000${effects.length}`,
+          type: 'side.effect',
+          actor: 'system',
+        });
         effects.push(e.id);
         if (fail) throw new Error('crm down');
       },
