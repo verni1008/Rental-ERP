@@ -4,16 +4,16 @@ Current state of the project. Update after every task.
 
 ## Current status
 
-Backend foundation done on 18 December 2026 (TASK-001 to 007 and 010), merged on branch task-001-init-monorepo, not pushed. Frontend (TASK-011 onwards) paused by request: backend first. Nothing has been run against real Docker Postgres or Redis (Docker not running).
+Backend foundation done on 18 December 2026 (TASK-001 to 010 except frontend-dependent ones, plus 018 and 019), merged on branch task-001-init-monorepo, not pushed. Frontend (TASK-011 onwards) paused by request: backend first. Nothing has been run against real Docker Postgres or Redis (Docker not running).
 
 ## Completed
 
-- TASK-001 monorepo; TASK-002 Docker Compose and packages/env; TASK-003 API skeleton; TASK-004 worker skeleton; TASK-005 api-contract and sdk-js; TASK-006 validation and Idempotency-Key; TASK-007 packages/db with append-only audit_log; TASK-010 packages/domain.
+- TASK-001 monorepo; TASK-002 Docker Compose and packages/env; TASK-003 API skeleton; TASK-004 worker skeleton; TASK-005 api-contract and sdk-js; TASK-006 validation and Idempotency-Key; TASK-007 packages/db with append-only audit_log; TASK-010 packages/domain; TASK-008 CI (workflows never run on GitHub); TASK-009 Terraform skeleton (validated only, never planned or applied); TASK-018 audit service and outbox; TASK-019 email module (only signup.code template; 13 others need copy).
 - TASK-011 partly: packages/i18n committed on branch task-011-i18n-ui-tokens (not merged); packages/ui not started.
 
 ## Next
 
-- Remaining backend: TASK-008 CI, TASK-009 Terraform (may be deferred), TASK-018 outbox and audit service, TASK-019 email module.
+- Backend phase 0/1 items done. Next backend: TASK-020 staff console needs frontend; TASK-044 onwards (leads, forms) are Phase 3.
 - Then frontend: finish TASK-011, TASK-012 onwards.
 
 ## State of RentalOS (the product this website sells), 17 December 2026

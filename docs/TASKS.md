@@ -11,8 +11,8 @@ Work one task at a time: **implement → test → review → tick here → updat
 - [x] TASK-005 `packages/api-contract` with TypeBox, OpenAPI 3.1 generation, `packages/sdk-js` generation and a CI check that both are current (ADR-005)
 - [x] TASK-006 Ajv validation bound to contract routes (compiled once, unknown fields rejected), problem-details mapping, `Idempotency-Key` support
 - [x] TASK-007 `packages/db` with Drizzle, own migration runner, separate migration and app users, `audit_log` append-only grants
-- [ ] TASK-008 GitHub Actions CI: install, lint, typecheck, unit and integration tests (Testcontainers), build for changed packages; gitleaks; CodeQL; Dependabot (W0-01)
-- [ ] TASK-009 Terraform for Azure staging and production (Container Apps for site, api, worker, umami; PostgreSQL Flexible Server; Managed Redis; Blob; Front Door with WAF; Key Vault; Application Insights; Container Registry; Communication Services); preview deployment per pull request (W0-01). May be deferred until Samarth gives Azure details, like RentalOS TASK-009
+- [x] TASK-008 GitHub Actions CI: install, lint, typecheck, unit and integration tests (Testcontainers), build for changed packages; gitleaks; CodeQL; Dependabot (W0-01)
+- [x] TASK-009 Terraform for Azure staging and production (Container Apps for site, api, worker, umami; PostgreSQL Flexible Server; Managed Redis; Blob; Front Door with WAF; Key Vault; Application Insights; Container Registry; Communication Services); preview deployment per pull request (W0-01). May be deferred until Samarth gives Azure details, like RentalOS TASK-009
 - [x] TASK-010 `packages/domain` with money (minor units, currency, half-up rounding, scaled-rate conversion) and time helpers (Temporal) with tests
 
 ## Phase 1: Foundation (W0)
@@ -24,8 +24,8 @@ Work one task at a time: **implement → test → review → tick here → updat
 - [ ] TASK-015 `content/data/feature-status.ts` with the initial values from `CONTENT.md` §3; `packages/rentalos-client` generated from RentalOS's OpenAPI; RentalOS fake in `packages/testing`; `catalogue` module with snapshot fallback; `Feature`, `StatusBadge`, `PlanBadge` components (W0-06, ADR-010, ADR-012)
 - [ ] TASK-016 SEO base: metadata helper, canonical and `hreflang`, sitemap index and per-locale sitemaps, `robots.txt` per environment, `security.txt`, `llms.txt`, JSON-LD helpers, `next/og` image generator with right-to-left (W0-04, `SEO.md`)
 - [ ] TASK-017 Analytics: Umami script (deferred), event helper, `cta_click` and `lang_switch` events, cookie policy facts data (ADR-016)
-- [ ] TASK-018 Outbox and idempotent consumers; audit log service (ADR-008)
-- [ ] TASK-019 Email module: code-defined templates with safe merge fields (en, fr, ar), SMTP (Mailpit) and ACS senders, `email_messages`, suppression list, `List-Unsubscribe` headers
+- [x] TASK-018 Outbox and idempotent consumers; audit log service (ADR-008)
+- [x] TASK-019 Email module: code-defined templates with safe merge fields (en, fr, ar), SMTP (Mailpit) and ACS senders, `email_messages`, suppression list, `List-Unsubscribe` headers
 - [ ] TASK-020 Staff console: Entra ID OIDC sign-in, API session with rotating refresh token, roles, console shell (RentalOS back-office layout), audit view (W0-05, ADR-018)
 - [ ] TASK-021 Playwright base with axe and en/ar screenshots; Lighthouse CI with budgets from `SEO.md` on the pages that exist (W1-12)
 - [ ] TASK-022 `scripts/screenshots`: Playwright capture from RentalOS staging demo tenant (en, fr, ar; light, dark; 1440 and 1024); media pipeline (`sharp`, AVIF/WebP, `srcset`); `ScreenshotFrame` and labelled illustration fallback (`CONTENT.md` §9)
