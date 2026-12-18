@@ -35,10 +35,30 @@ export class MoneyError extends Error {
 /** Decimal places of the minor unit. Currencies not listed use 2. */
 const CURRENCY_EXPONENT: Readonly<Record<string, number>> = {
   // 0 decimals
-  BIF: 0, CLP: 0, DJF: 0, GNF: 0, ISK: 0, JPY: 0, KMF: 0, KRW: 0, PYG: 0,
-  RWF: 0, UGX: 0, VND: 0, VUV: 0, XAF: 0, XOF: 0, XPF: 0,
+  BIF: 0,
+  CLP: 0,
+  DJF: 0,
+  GNF: 0,
+  ISK: 0,
+  JPY: 0,
+  KMF: 0,
+  KRW: 0,
+  PYG: 0,
+  RWF: 0,
+  UGX: 0,
+  VND: 0,
+  VUV: 0,
+  XAF: 0,
+  XOF: 0,
+  XPF: 0,
   // 3 decimals
-  BHD: 3, IQD: 3, JOD: 3, KWD: 3, LYD: 3, OMR: 3, TND: 3,
+  BHD: 3,
+  IQD: 3,
+  JOD: 3,
+  KWD: 3,
+  LYD: 3,
+  OMR: 3,
+  TND: 3,
 };
 
 export function currencyExponent(currency: CurrencyCode): number {
@@ -48,7 +68,10 @@ export function currencyExponent(currency: CurrencyCode): number {
 
 function assertCurrency(currency: string): void {
   if (!/^[A-Z]{3}$/.test(currency)) {
-    throw new MoneyError('INVALID_CURRENCY', 'Currency must be a 3-letter upper-case ISO 4217 code');
+    throw new MoneyError(
+      'INVALID_CURRENCY',
+      'Currency must be a 3-letter upper-case ISO 4217 code',
+    );
   }
 }
 
@@ -89,7 +112,8 @@ export function subtract(a: Money, b: Money): Money {
 }
 
 export function multiplyInt(m: Money, n: number): Money {
-  if (!Number.isSafeInteger(n)) throw new MoneyError('INVALID_AMOUNT', 'Multiplier must be a safe integer');
+  if (!Number.isSafeInteger(n))
+    throw new MoneyError('INVALID_AMOUNT', 'Multiplier must be a safe integer');
   return money(fromBig(BigInt(m.amount) * BigInt(n)), m.currency);
 }
 
@@ -129,7 +153,8 @@ export interface Rate {
 
 /** Parse a non-negative decimal string (the catalogue sends rates as strings). No floats. */
 export function parseRate(rate: string): Rate {
-  if (!/^\d+(\.\d+)?$/.test(rate)) throw new MoneyError('INVALID_RATE', 'Rate must be a decimal string');
+  if (!/^\d+(\.\d+)?$/.test(rate))
+    throw new MoneyError('INVALID_RATE', 'Rate must be a decimal string');
   const [whole = '0', frac = ''] = rate.split('.');
   return { units: BigInt(whole + frac), scale: frac.length };
 }
@@ -163,7 +188,9 @@ export function allocate(m: Money, ratios: readonly number[]): Money[] {
     return { index, base: exact / total, rem: exact % total };
   });
   let left = abs - shares.reduce((s, x) => s + x.base, 0n);
-  const order = [...shares].sort((a, b) => (a.rem === b.rem ? a.index - b.index : a.rem > b.rem ? -1 : 1));
+  const order = [...shares].sort((a, b) =>
+    a.rem === b.rem ? a.index - b.index : a.rem > b.rem ? -1 : 1,
+  );
   for (const s of order) {
     if (left === 0n) break;
     s.base += 1n;

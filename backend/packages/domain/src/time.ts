@@ -52,6 +52,7 @@ export function formatInZone(
   locale: string,
   options: Intl.DateTimeFormatOptions = { dateStyle: 'medium', timeStyle: 'long' },
 ): string {
-  const epoch = (typeof instant === 'string' ? Temporal.Instant.from(instant) : instant).epochMilliseconds;
+  const epoch = (typeof instant === 'string' ? Temporal.Instant.from(instant) : instant)
+    .epochMilliseconds;
   return new Intl.DateTimeFormat(locale, { ...options, timeZone: zone }).format(epoch);
 }

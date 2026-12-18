@@ -1,15 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import {
-  MoneyError, add, allocate, compare, convertApprox, currencyExponent, formatMoney, money,
-  multiplyInt, multiplyRate, parseRate, roundHalfUp, subtract,
+  MoneyError,
+  add,
+  allocate,
+  compare,
+  convertApprox,
+  currencyExponent,
+  formatMoney,
+  money,
+  multiplyInt,
+  multiplyRate,
+  parseRate,
+  roundHalfUp,
+  subtract,
 } from './index.js';
 
 const usd = (n: number) => money(n, 'USD');
 
 describe('roundHalfUp (half away from zero)', () => {
   it.each([
-    [5, 2, 3], [-5, 2, -3], [7, 2, 4], [-7, 2, -4], [1, 3, 0], [2, 3, 1], [-1, 3, 0], [-2, 3, -1],
-    [10, 5, 2], [0, 7, 0], [5, -2, -3], [-5, -2, 3],
+    [5, 2, 3],
+    [-5, 2, -3],
+    [7, 2, 4],
+    [-7, 2, -4],
+    [1, 3, 0],
+    [2, 3, 1],
+    [-1, 3, 0],
+    [-2, 3, -1],
+    [10, 5, 2],
+    [0, 7, 0],
+    [5, -2, -3],
+    [-5, -2, 3],
   ])('%i / %i = %i', (n, d, expected) => {
     expect(roundHalfUp(n, d)).toBe(expected);
   });
@@ -64,10 +85,16 @@ describe('multiplyRate', () => {
 });
 
 describe('currencyExponent', () => {
-  it.each([['USD', 2], ['EUR', 2], ['AED', 2], ['JPY', 0], ['VND', 0], ['KWD', 3], ['BHD', 3], ['OMR', 3]])(
-    '%s has %i decimals',
-    (c, e) => expect(currencyExponent(c)).toBe(e),
-  );
+  it.each([
+    ['USD', 2],
+    ['EUR', 2],
+    ['AED', 2],
+    ['JPY', 0],
+    ['VND', 0],
+    ['KWD', 3],
+    ['BHD', 3],
+    ['OMR', 3],
+  ])('%s has %i decimals', (c, e) => expect(currencyExponent(c)).toBe(e));
 });
 
 describe('allocate', () => {

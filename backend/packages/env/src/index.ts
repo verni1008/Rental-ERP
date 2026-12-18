@@ -81,7 +81,11 @@ function normalise(source: EnvSource, keys: ReadonlySet<string> | null): Record<
       out[k] = raw;
     }
   }
-  if (bad.length) throw new EnvError(bad, bad.map((k) => `${k}: must be valid JSON`));
+  if (bad.length)
+    throw new EnvError(
+      bad,
+      bad.map((k) => `${k}: must be valid JSON`),
+    );
   return out;
 }
 

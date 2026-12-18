@@ -53,7 +53,9 @@ export const EnvSchema = Type.Object({
   HELP_INDEX_SIGNING_KEY: secret(),
 
   DATABASE_URL: Type.String({ minLength: 1, pattern: '^postgres(ql)?://' }),
-  DATABASE_MIGRATION_URL: Type.Optional(Type.String({ minLength: 1, pattern: '^postgres(ql)?://' })),
+  DATABASE_MIGRATION_URL: Type.Optional(
+    Type.String({ minLength: 1, pattern: '^postgres(ql)?://' }),
+  ),
   DATABASE_POOL_MAX: Type.Integer({ minimum: 1, maximum: 200, default: 10 }),
 
   REDIS_URL: Type.String({ minLength: 1, pattern: '^rediss?://' }),

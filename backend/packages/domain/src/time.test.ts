@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
-  Temporal, addDuration, fixedClock, formatInZone, isValidTimeZone, nowInstant, startOfDay, zonedFromUtc,
+  Temporal,
+  addDuration,
+  fixedClock,
+  formatInZone,
+  isValidTimeZone,
+  nowInstant,
+  startOfDay,
+  zonedFromUtc,
 } from './index.js';
 
 describe('time helpers', () => {
