@@ -14,4 +14,6 @@ Key rules: TypeBox + Ajv only (no Zod); modules talk only through `index.ts` and
 
 Work one task at a time: plan, implement, test, update `docs/TASKS.md` and `docs/MEMORY.md`, then stop and report.
 
+Layout: code is in `backend/` and `frontend/` (ADR-025).
+
 Common commands (once set up): `pnpm install`, `docker compose up -d`, `pnpm turbo dev`, `pnpm turbo lint typecheck test`, `pnpm db:migrate`, `pnpm content:check`, `pnpm eval <feature-id>`, `pnpm lhci`.

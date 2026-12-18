@@ -97,3 +97,7 @@ Status is **Accepted** unless marked **Proposed** (waiting for Samarth). Change 
 ## ADR-024 Static generation behind a CDN; the API is optional for reading
 **Decision:** Public pages are statically generated (with on-demand revalidation for data-driven pages) and served from Front Door; only forms, search, assistant, signup and console need the API.
 **Reason:** Speed, cost and availability: the site stays readable when the API or RentalOS is down.
+
+## ADR-025 Code lives in `backend/` and `frontend/` (supersedes the folder layout in ADR-004)
+**Decision:** All code sits under two top-level folders. `backend/` holds `apps/api`, `apps/worker` and the packages `config`, `env`, `domain`, `db`, `api-contract`, `sdk-js` and `testing`. `frontend/` holds `apps/site` and the packages `ui` and `i18n`. The frontend may import shared packages from `backend/packages` (for example `domain`, `sdk-js`, `config`); the backend never imports from `frontend/`. `docs/`, `infra/`, `docker-compose.yml` and the root tooling files stay at the root. The pnpm workspace globs are `backend/apps/*`, `backend/packages/*`, `frontend/apps/*` and `frontend/packages/*`. Package names (`@rentalos-website/*`) do not change.
+**Reason:** Samarth's instruction (18 December 2026) for a simple two-folder split. ADR-004 still stands for the shape (site, api and worker in one monorepo); only the paths changed.

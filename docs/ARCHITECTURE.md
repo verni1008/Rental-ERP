@@ -143,31 +143,30 @@ sequenceDiagram
 
 ```
 rentalos-website/
-  apps/
-    site/                # Next.js: public pages, signup flow, help, developers, console
-    api/                 # NestJS modular monolith
-    worker/              # BullMQ workers (entry point over the api codebase)
-  packages/
-    api-contract/        # TypeBox schemas -> openapi.yaml (the website's own API)
-    sdk-js/              # generated client for the website API
-    rentalos-client/     # typed client for the RentalOS endpoints we use, generated from RentalOS's OpenAPI (public, platform)
-    domain/              # pure functions: pricing calculator, ROI, currency display, signup state machine, slugging
-    db/                  # Drizzle schema, migrations, seed
-    content/             # MDX loader, frontmatter schemas, claims checks, manifest, translation tooling
-    ui/                  # RentalOS tokens (copied) + marketing components
-    i18n/                # en, fr, ar (hi later) UI message catalogues (ICU)
-    env/                 # typed environment (TypeBox + Ajv)
-    config/              # tsconfig, eslint, prettier
-    testing/             # Testcontainers helpers, RentalOS fake, HubSpot fake, scheduler fake
-  content/
-    en/ fr/ ar/          # pages, modules, ai, solutions, regions, integrations, blog, guides, help, developers, glossary, changelog, legal, trust
-    data/                # feature-status.ts, plans.snapshot.json, integrations.ts, references.ts, sub-processors.ts, certifications.ts, jobs.ts, terms.ts, import-fields.ts, authors.ts, navigation.ts
-    media/               # images (originals; optimised at build)
-  evals/                 # W-AI-01, W-AI-02, W-AI-03, W-AI-04
+  backend/
+    apps/
+      api/               # NestJS modular monolith
+      worker/            # BullMQ workers (entry point over the api codebase)
+    packages/
+      config/            # tsconfig, eslint, prettier
+      env/               # typed environment (TypeBox + Ajv)
+      domain/            # pure functions: money, time (later: pricing calculator, ROI, signup state machine)
+      db/                # Drizzle schema, migrations
+      api-contract/      # TypeBox schemas -> openapi.yaml
+      sdk-js/            # generated client for the website API
+      testing/           # Testcontainers helpers (later: RentalOS fake, HubSpot fake)
+  frontend/
+    apps/
+      site/              # Next.js: public pages, signup flow, help, developers, console
+    packages/
+      ui/                # RentalOS tokens (copied) + marketing components
+      i18n/              # en, fr, ar UI message catalogues (ICU)
+  content/               # (later) MDX content per locale, data files, media
+  evals/                 # (later) AI evaluation sets
   infra/                 # Terraform for Azure; docker for local
-  scripts/               # screenshots (Playwright against RentalOS staging), link check
-  docs/                  # this brief after TASK-001 (CLAUDE.md stays at the root)
+  docs/                  # this brief
 ```
+(ADR-025: code is split into backend/ and frontend/. Later packages such as rentalos-client, content and scripts go where their users are: content tooling in frontend/packages, clients in backend/packages.)
 
 ## Performance targets
 
