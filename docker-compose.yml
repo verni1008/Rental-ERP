@@ -54,7 +54,7 @@ services:
       retries: 20
 
   umami:
-    image: ghcr.io/umami-software/umami:postgresql-v2.20.2
+    image: ghcr.io/umami-software/umami:postgresql-3.0.0
     environment:
       DATABASE_URL: postgresql://umami:umami@postgres:5432/umami
       APP_SECRET: local-dev-umami-secret
