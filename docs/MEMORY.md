@@ -4,15 +4,17 @@ Current state of the project. Update after every task.
 
 ## Current status
 
-Not started. The brief was written on 17 December 2026. Next task: TASK-001.
+Backend foundation done on 18 December 2026 (TASK-001 to 007 and 010), merged on branch task-001-init-monorepo, not pushed. Frontend (TASK-011 onwards) paused by request: backend first. Nothing has been run against real Docker Postgres or Redis (Docker not running).
 
 ## Completed
 
-- (none)
+- TASK-001 monorepo; TASK-002 Docker Compose and packages/env; TASK-003 API skeleton; TASK-004 worker skeleton; TASK-005 api-contract and sdk-js; TASK-006 validation and Idempotency-Key; TASK-007 packages/db with append-only audit_log; TASK-010 packages/domain.
+- TASK-011 partly: packages/i18n committed on branch task-011-i18n-ui-tokens (not merged); packages/ui not started.
 
 ## Next
 
-- TASK-001 Initialise the monorepo and move the brief into `docs/`.
+- Remaining backend: TASK-008 CI, TASK-009 Terraform (may be deferred), TASK-018 outbox and audit service, TASK-019 email module.
+- Then frontend: finish TASK-011, TASK-012 onwards.
 
 ## State of RentalOS (the product this website sells), 17 December 2026
 
@@ -35,4 +37,4 @@ See README.md "Open questions for Samarth" (name and domain, prices and add-on u
 
 ## Known issues
 
-- (none)
+- Open questions from the developers (docs silent): secrets required in staging and production; DATABASE_MIGRATION_URL required or not; Umami local setup; currency exponent table; PRICING_PUBLISHED public or not; which role runs audit_log retention; audit_log record_id type; idempotency store backed by database (which task); 422 for validation; Arabic digits; UI string fallback; focus-ring colour value; RentalOS token source file.

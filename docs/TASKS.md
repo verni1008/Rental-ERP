@@ -4,16 +4,16 @@ Work one task at a time: **implement → test → review → tick here → updat
 
 ## Phase 0: Setup
 
-- [ ] TASK-001 Initialise the monorepo: pnpm workspaces, Turborepo, `packages/config` (TypeScript strict, ESLint flat config banning Zod/class-validator/Joi/Yup, Prettier), root scripts, `.nvmrc`; move the brief files into `docs/` and keep `CLAUDE.md` at the root with paths updated (ADR-003, ADR-004)
-- [ ] TASK-002 Docker Compose: PostgreSQL 16 (`pgvector/pgvector:0.8.7-pg16`, `pg_trgm`), Redis, Azurite, Mailpit, Umami; `.env.example` and `packages/env` (TypeBox + Ajv typed config)
-- [ ] TASK-003 NestJS API skeleton (`apps/api`): health, config, structured logging with request id, RFC 9457 errors, OpenTelemetry
-- [ ] TASK-004 Worker skeleton (`apps/worker`) sharing the API codebase; BullMQ connection; a sample queue with retries
-- [ ] TASK-005 `packages/api-contract` with TypeBox, OpenAPI 3.1 generation, `packages/sdk-js` generation and a CI check that both are current (ADR-005)
-- [ ] TASK-006 Ajv validation bound to contract routes (compiled once, unknown fields rejected), problem-details mapping, `Idempotency-Key` support
-- [ ] TASK-007 `packages/db` with Drizzle, own migration runner, separate migration and app users, `audit_log` append-only grants
+- [x] TASK-001 Initialise the monorepo: pnpm workspaces, Turborepo, `packages/config` (TypeScript strict, ESLint flat config banning Zod/class-validator/Joi/Yup, Prettier), root scripts, `.nvmrc`; move the brief files into `docs/` and keep `CLAUDE.md` at the root with paths updated (ADR-003, ADR-004)
+- [x] TASK-002 Docker Compose: PostgreSQL 16 (`pgvector/pgvector:0.8.7-pg16`, `pg_trgm`), Redis, Azurite, Mailpit, Umami; `.env.example` and `packages/env` (TypeBox + Ajv typed config)
+- [x] TASK-003 NestJS API skeleton (`apps/api`): health, config, structured logging with request id, RFC 9457 errors, OpenTelemetry
+- [x] TASK-004 Worker skeleton (`apps/worker`) sharing the API codebase; BullMQ connection; a sample queue with retries
+- [x] TASK-005 `packages/api-contract` with TypeBox, OpenAPI 3.1 generation, `packages/sdk-js` generation and a CI check that both are current (ADR-005)
+- [x] TASK-006 Ajv validation bound to contract routes (compiled once, unknown fields rejected), problem-details mapping, `Idempotency-Key` support
+- [x] TASK-007 `packages/db` with Drizzle, own migration runner, separate migration and app users, `audit_log` append-only grants
 - [ ] TASK-008 GitHub Actions CI: install, lint, typecheck, unit and integration tests (Testcontainers), build for changed packages; gitleaks; CodeQL; Dependabot (W0-01)
 - [ ] TASK-009 Terraform for Azure staging and production (Container Apps for site, api, worker, umami; PostgreSQL Flexible Server; Managed Redis; Blob; Front Door with WAF; Key Vault; Application Insights; Container Registry; Communication Services); preview deployment per pull request (W0-01). May be deferred until Samarth gives Azure details, like RentalOS TASK-009
-- [ ] TASK-010 `packages/domain` with money (minor units, currency, half-up rounding, scaled-rate conversion) and time helpers (Temporal) with tests
+- [x] TASK-010 `packages/domain` with money (minor units, currency, half-up rounding, scaled-rate conversion) and time helpers (Temporal) with tests
 
 ## Phase 1: Foundation (W0)
 
