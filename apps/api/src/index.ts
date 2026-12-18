@@ -10,3 +10,5 @@ export {
 export { HealthController, HealthModule, READINESS_CHECKS, type ReadinessCheck } from './health.js';
 export { startTelemetry } from './telemetry.js';
 export * from './contract/index.js';
+export * from './modules/audit/index.js';
+export * from './modules/outbox/index.js';

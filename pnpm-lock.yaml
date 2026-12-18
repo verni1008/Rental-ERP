@@ -218,6 +218,9 @@ importers:
       '@rentalos-website/api-contract':
         specifier: workspace:*
         version: link:../../packages/api-contract
+      '@rentalos-website/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@rentalos-website/env':
         specifier: workspace:*
         version: link:../../packages/env
@@ -227,9 +230,15 @@ importers:
       ajv-formats:
         specifier: 3.0.1
         version: 3.0.1(ajv@8.20.0)
+      drizzle-orm:
+        specifier: 0.45.4
+        version: 0.45.4(@electric-sql/pglite@0.6.3)(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(pg@8.23.1)
       nestjs-pino:
         specifier: 5.3.2
         version: 5.3.2(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.6.3)(pino-http@11.0.0)(pino@10.4.0)(rxjs@7.8.2)
+      pg:
+        specifier: 8.23.1
+        version: 8.23.1
       pino:
         specifier: 10.4.0
         version: 10.4.0
@@ -245,7 +254,13 @@ importers:
       typebox:
         specifier: 1.4.10
         version: 1.4.10
+      uuid:
+        specifier: 14.0.3
+        version: 14.0.3
     devDependencies:
+      '@electric-sql/pglite':
+        specifier: 0.6.3
+        version: 0.6.3
       '@nestjs/testing':
         specifier: 12.6.3
         version: 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.6.3)(@nestjs/platform-express@12.6.3)

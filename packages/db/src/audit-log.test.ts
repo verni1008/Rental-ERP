@@ -43,17 +43,17 @@ const insert = (id: string) =>
 
 describe('migration runner on PostgreSQL', () => {
   it('applies pending migrations, then is a no-op', async () => {
-    expect(await migrate(database, files)).toEqual(['0000_audit_log']);
+    expect(await migrate(database, files)).toEqual(['0000_audit_log', '0001_outbox']);
     expect(await migrate(database, files)).toEqual([]);
     const rows = await pg.query<{ id: string }>('SELECT id FROM schema_migrations');
-    expect(rows.rows.map((r) => r.id)).toEqual(['0000_audit_log']);
+    expect(rows.rows.map((r) => r.id)).toEqual(['0000_audit_log', '0001_outbox']);
   });
 
   it('rolls back everything when a migration fails', async () => {
     const bad = [
       ...files,
       {
-        id: '0001_bad',
+        id: '0002_bad',
         sql: 'CREATE TABLE t1 (x int); SELECT * FROM does_not_exist;',
         checksum: 'x',
       },
@@ -62,7 +62,7 @@ describe('migration runner on PostgreSQL', () => {
     const t = await pg.query(`SELECT to_regclass('t1') AS t`);
     expect((t.rows[0] as { t: unknown }).t).toBeNull();
     expect((await pg.query('SELECT count(*)::int AS n FROM schema_migrations')).rows[0]).toEqual({
-      n: 1,
+      n: 2,
     });
   });
 
