@@ -1,6 +1,6 @@
 // GENERATED from @rentalos-website/api-contract. Do not edit; run `pnpm --filter @rentalos-website/api-contract generate`.
 
-export type ProblemDetails = { "type": string; "title": string; "status": number; "detail"?: string; "instance"?: string; "code": string; [key: string]: unknown };
+export type ProblemDetails = { "type": string; "title": string; "status": number; "detail"?: string; "instance"?: string; "code": string; "errors"?: ({ "in": ("params") | ("query") | ("body"); "path": string; "code": string; "message": string })[]; [key: string]: unknown };
 
 export interface OperationTypes {
   healthLive: {

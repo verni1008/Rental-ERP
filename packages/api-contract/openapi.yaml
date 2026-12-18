@@ -82,4 +82,28 @@ components:
         code:
           type: string
           minLength: 1
+        errors:
+          type: array
+          items:
+            type: object
+            required:
+              - in
+              - path
+              - code
+              - message
+            properties:
+              in:
+                anyOf:
+                  - type: string
+                    const: params
+                  - type: string
+                    const: query
+                  - type: string
+                    const: body
+              path:
+                type: string
+              code:
+                type: string
+              message:
+                type: string
       additionalProperties: true

@@ -9,6 +9,7 @@ import type { Request, Response } from 'express';
 
 /** RFC 9457 problem details with a stable machine-readable `code`. */
 export interface ProblemDetails {
+  [extension: string]: unknown;
   type: string;
   title: string;
   status: number;
@@ -33,8 +34,9 @@ const CODES: Readonly<Record<number, string>> = {
 
 /** Throw this (or any HttpException with a `code` in its body) to choose the stable code. */
 export class ProblemException extends HttpException {
-  constructor(status: number, code: string, detail?: string) {
-    super({ code, detail }, status);
+  /** `extensions` become extra members of the problem body (RFC 9457 §3.2), for example `errors`. */
+  constructor(status: number, code: string, detail?: string, extensions?: Record<string, unknown>) {
+    super({ code, detail, extensions }, status);
   }
 }
 
@@ -54,7 +56,12 @@ export function toProblem(exception: unknown, instance?: string): ProblemDetails
             : typeof body === 'string'
               ? body
               : undefined;
+    const extensions =
+      typeof obj['extensions'] === 'object' && obj['extensions'] !== null
+        ? (obj['extensions'] as Record<string, unknown>)
+        : {};
     return {
+      ...extensions,
       type: 'about:blank',
       title: HttpStatus[status]?.toLowerCase().replaceAll('_', ' ') ?? 'error',
       status,

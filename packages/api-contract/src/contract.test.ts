@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Type } from 'typebox';
 import { parse } from 'yaml';
-import { buildOpenApi, defineRoute, generateSdk, renderArtifacts, schemaToTs } from './index.js';
+import { buildOpenApi, defineRoute, generateSdk, schemaToTs } from './index.js';
+import { renderArtifacts } from './generated.js';
 
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 

@@ -35,3 +35,12 @@ export function defineRoute<const R extends RouteDef>(route: R): R {
 }
 
 export type BodyOf<R extends RouteDef> = R['body'] extends TSchema ? Static<R['body']> : undefined;
+
+/** The lowest 2xx status declared for the route (the one the handler answers with). */
+export function successStatus(route: RouteDef): number {
+  const codes = Object.keys(route.responses)
+    .map(Number)
+    .filter((n) => n >= 200 && n < 300)
+    .sort((a, b) => a - b);
+  return codes[0] ?? 200;
+}

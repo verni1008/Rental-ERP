@@ -9,3 +9,4 @@ export {
 } from './problem.js';
 export { HealthController, HealthModule, READINESS_CHECKS, type ReadinessCheck } from './health.js';
 export { startTelemetry } from './telemetry.js';
+export * from './contract/index.js';

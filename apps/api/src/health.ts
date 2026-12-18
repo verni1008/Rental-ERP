@@ -1,4 +1,6 @@
-import { Controller, Get, Inject, Module, Optional } from '@nestjs/common';
+import { Controller, Inject, Module, Optional } from '@nestjs/common';
+import { healthLive, healthReady } from '@rentalos-website/api-contract';
+import { ContractRoute } from './contract/index.js';
 import { ProblemException } from './problem.js';
 
 /** A @Global() module provides this token (array of checks) to add checks to /health/ready (for example a Redis ping in the worker). */
@@ -16,18 +18,18 @@ function withTimeout(work: Promise<void>, ms: number): Promise<void> {
   return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
 }
 
-@Controller('health')
+@Controller()
 export class HealthController {
   constructor(
     @Optional() @Inject(READINESS_CHECKS) private readonly checks: ReadinessCheck[] = [],
   ) {}
 
-  @Get('live')
+  @ContractRoute(healthLive)
   live(): { status: 'ok' } {
     return { status: 'ok' };
   }
 
-  @Get('ready')
+  @ContractRoute(healthReady)
   async ready(): Promise<{ status: 'ok' }> {
     try {
       await Promise.all(this.checks.map((check) => withTimeout(check(), READY_TIMEOUT_MS)));
