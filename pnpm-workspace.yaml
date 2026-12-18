@@ -1,5 +1,7 @@
 packages:
-  - 'apps/*'
-  - 'packages/*'
+  - 'backend/apps/*'
+  - 'backend/packages/*'
+  - 'frontend/apps/*'
+  - 'frontend/packages/*'
 minimumReleaseAgeExclude:
   - typebox@1.4.10

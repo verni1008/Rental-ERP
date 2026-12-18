@@ -13,7 +13,7 @@ function parseDotenv(text: string): Record<string, string> {
   return out;
 }
 
-const example = parseDotenv(readFileSync(new URL('../../../.env.example', import.meta.url), 'utf8'));
+const example = parseDotenv(readFileSync(new URL('../../../../.env.example', import.meta.url), 'utf8'));
 
 const SECRETS: Record<string, string> = {
   REVALIDATE_SECRET: 'rv-SECRETVALUE-1',

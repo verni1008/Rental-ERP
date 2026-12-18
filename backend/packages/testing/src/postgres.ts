@@ -10,7 +10,7 @@ export interface TestPostgres {
   stop(): Promise<void>;
 }
 
-const INIT_SQL = fileURLToPath(new URL('../../../infra/docker/postgres-init.sql', import.meta.url));
+const INIT_SQL = fileURLToPath(new URL('../../../../infra/docker/postgres-init.sql', import.meta.url));
 
 /**
  * The same image and the same init SQL as docker-compose.yml: roles, extensions, `umami` database.

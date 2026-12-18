@@ -4,5 +4,5 @@ CLAUDE.md
 .turbo
 dist
 .next
-packages/sdk-js/src/generated.ts
-packages/api-contract/openapi.yaml
+backend/packages/sdk-js/src/generated.ts
+backend/packages/api-contract/openapi.yaml

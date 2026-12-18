@@ -187,7 +187,7 @@ importers:
     devDependencies:
       '@rentalos-website/config':
         specifier: workspace:*
-        version: link:packages/config
+        version: link:backend/packages/config
       eslint:
         specifier: 10.17.0
         version: 10.17.0
@@ -201,7 +201,7 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
 
-  apps/api:
+  backend/apps/api:
     dependencies:
       '@azure/communication-email':
         specifier: 1.1.0
@@ -304,7 +304,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
 
-  apps/worker:
+  backend/apps/worker:
     dependencies:
       '@azure/monitor-opentelemetry':
         specifier: 1.21.0
@@ -392,7 +392,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/api-contract:
+  backend/packages/api-contract:
     dependencies:
       typebox:
         specifier: 1.4.10
@@ -420,7 +420,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/config:
+  backend/packages/config:
     dependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -432,7 +432,7 @@ importers:
         specifier: 8.76.0
         version: 8.76.0(eslint@10.17.0)(typescript@6.0.3)
 
-  packages/db:
+  backend/packages/db:
     dependencies:
       '@rentalos-website/env':
         specifier: workspace:*
@@ -475,7 +475,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/domain:
+  backend/packages/domain:
     dependencies:
       '@js-temporal/polyfill':
         specifier: 0.5.1
@@ -494,7 +494,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/env:
+  backend/packages/env:
     dependencies:
       ajv:
         specifier: 8.20.0
@@ -522,7 +522,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/sdk-js:
+  backend/packages/sdk-js:
     dependencies:
       '@rentalos-website/api-contract':
         specifier: workspace:*
@@ -541,7 +541,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))
 
-  packages/testing:
+  backend/packages/testing:
     dependencies:
       '@testcontainers/postgresql':
         specifier: 12.2.3

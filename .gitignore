@@ -12,3 +12,4 @@ coverage
 .terraform/
 *.tfstate*
 *.tfvars
+.claude/
