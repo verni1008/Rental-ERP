@@ -3,5 +3,11 @@ packages:
   - 'backend/packages/*'
   - 'frontend/apps/*'
   - 'frontend/packages/*'
+allowBuilds:
+  cpu-features: false
+  esbuild: true
+  msgpackr-extract: false
+  protobufjs: false
+  ssh2: false
 minimumReleaseAgeExclude:
   - typebox@1.4.10

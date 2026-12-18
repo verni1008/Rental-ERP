@@ -1,10 +1,12 @@
+# Version-update pull requests are off (limit 0); security updates still open pull requests.
+# Stack versions are pinned by docs/tech-stack.md and are upgraded on purpose.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 0
     groups:
       nestjs:
         patterns: ['@nestjs/*']
@@ -16,11 +18,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
   - package-ecosystem: docker-compose
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
   - package-ecosystem: terraform
     directory: /infra/terraform
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
